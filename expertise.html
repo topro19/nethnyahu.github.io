@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expertise — Nethanyahu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --ink: #0D0D0B;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --olive: #4A5240;
+    --rust: #B85C2C;
+    --sage: #8BA888;
+    --warm-gray: #B8B2A8;
+    --off-white: #FAF8F4;
+    --dark-surface: #141410;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--ink);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.25s, height 0.25s, background 0.25s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    opacity: 0.5;
+  }
+  body.hovering .cursor { width: 48px; height: 48px; background: var(--gold); }
+  body.hovering .cursor-ring { width: 60px; height: 60px; opacity: 0; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 3rem;
+    background: rgba(13,13,11,0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    box-shadow: 0 6px 24px rgba(13,13,11,0.08);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(13,13,11,0.06);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none; opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { opacity: 1; }
+  .nav-links a.active { color: var(--gold); }
+
+  /* PAGE HERO */
+  .page-hero {
+    min-height: 55vh;
+    background: var(--ink);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 10rem 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .page-hero-circle {
+    position: absolute; top: -20vw; right: -12vw;
+    width: 55vw; height: 55vw; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    animation: spin 80s linear infinite;
+    pointer-events: none;
+  }
+  .page-hero-circle-2 {
+    position: absolute; top: -8vw; right: 5vw;
+    width: 30vw; height: 30vw; border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.08);
+    animation: spin 50s linear infinite reverse;
+    pointer-events: none;
+  }
+  .page-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    font-weight: 900; line-height: 0.92; color: var(--cream);
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .page-title em { font-style: italic; color: var(--gold); }
+  .page-sub {
+    margin-top: 2rem; max-width: 480px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem; color: rgba(245,240,232,0.45);
+    line-height: 1.9; letter-spacing: 0.03em;
+    opacity: 0; animation: fadeUp 0.9s 0.75s forwards;
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--ink);
+    padding: 1.1rem 0; overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .ticker-wrap.light { background: var(--gold-light); }
+  .ticker-inner {
+    display: flex; gap: 0; width: max-content;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-inner.reverse { animation: tickerReverse 22s linear infinite; }
+  .ticker-item {
+    display: flex; align-items: center; gap: 2.5rem;
+    padding: 0 2.5rem; white-space: nowrap;
+  }
+  .ticker-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-style: italic; color: var(--cream); opacity: 0.7;
+  }
+  .ticker-wrap.light .ticker-text {
+    color: var(--ink); opacity: 0.8;
+    font-family: 'Syne', sans-serif; font-style: normal;
+    font-weight: 700; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .ticker-wrap.light .ticker-dot { background: var(--ink); }
+
+  /* ═══ EXPERTISE INTRO ═══ */
+  .expertise-intro {
+    padding: 7rem 3rem 4rem;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start;
+  }
+  .intro-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .intro-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700; line-height: 1.1; color: var(--ink);
+  }
+  .intro-headline em { font-style: italic; color: var(--olive); }
+  .intro-body {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; line-height: 1.85; color: var(--olive); margin-top: 1rem;
+  }
+  .intro-pillars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-top: 1rem;
+  }
+  .intro-pillar {
+    border-top: 1px solid rgba(13,13,11,0.12);
+    padding-top: 1.5rem;
+  }
+  .intro-pillar-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--gold); letter-spacing: 0.2em; margin-bottom: 0.75rem;
+  }
+  .intro-pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700; color: var(--ink); line-height: 1.2;
+  }
+  .intro-pillar-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; color: var(--warm-gray); margin-top: 0.5rem; line-height: 1.7;
+  }
+
+  /* ═══ DEEP DIVE CARDS ═══ */
+  .deep-dive {
+    padding: 2rem 3rem 7rem;
+    display: flex; flex-direction: column; gap: 1px;
+  }
+  .deep-card {
+    background: var(--ink);
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    min-height: 380px;
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+  }
+  .deep-card:hover { background: #181814; }
+  .deep-card-left {
+    padding: 3.5rem 3rem;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .deep-card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--gold); letter-spacing: 0.25em;
+  }
+  .deep-card-icon {
+    width: 56px; height: 56px; opacity: 0.4;
+    transition: opacity 0.4s;
+    margin: 2rem 0;
+  }
+  .deep-card:hover .deep-card-icon { opacity: 1; }
+  .deep-card-icon svg { width: 100%; height: 100%; }
+  .deep-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+    font-weight: 700; color: var(--cream); line-height: 1.1;
+  }
+  .deep-card-right {
+    padding: 3.5rem 3.5rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .deep-card-desc {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; line-height: 1.85; color: rgba(245,240,232,0.5);
+  }
+  .deep-card-stats {
+    display: flex; gap: 3rem; margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .deep-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900; color: var(--cream); line-height: 1;
+  }
+  .deep-stat-val em { font-style: italic; color: var(--gold); font-size: 1.2rem; }
+  .deep-stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,240,232,0.3); margin-top: 0.5rem;
+  }
+  .deep-card-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+  .deep-card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); padding: 0.35rem 0.85rem; border-radius: 1rem;
+    transition: background 0.3s, color 0.3s;
+  }
+  .deep-card:hover .deep-card-tag { border-color: rgba(201,168,76,0.6); }
+
+  /* Gold accent line on left edge */
+  .deep-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--gold);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .deep-card:hover::before { transform: scaleY(1); }
+
+  /* ═══ SKILLS SCROLL ═══ */
+  .skills-scroll-section {
+    padding: 5rem 0;
+    overflow: hidden;
+    background: var(--off-white);
+    border-top: 1px solid rgba(13,13,11,0.08);
+    border-bottom: 1px solid rgba(13,13,11,0.08);
+  }
+  .skills-row { display: flex; overflow: hidden; margin-bottom: 1.5rem; }
+  .skills-row:last-child { margin-bottom: 0; }
+  .skills-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+  .skills-track.rev { animation: tickerReverse 25s linear infinite; }
+  .skill-item {
+    display: inline-flex; align-items: center; gap: 1.5rem;
+    padding: 0 1.5rem;
+  }
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--ink); white-space: nowrap;
+  }
+  .skill-sep {
+    font-family: 'DM Mono', monospace;
+    color: var(--gold); font-size: 1rem;
+  }
+
+  /* ═══ PROCESS SECTION ═══ */
+  .process-section {
+    padding: 8rem 3rem;
+    background: var(--cream);
+  }
+  .process-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3rem;
+  }
+  .process-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700; color: var(--ink); line-height: 1.1;
+    max-width: 600px; margin-bottom: 5rem;
+  }
+  .process-headline em { font-style: italic; color: var(--olive); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(13,13,11,0.1);
+  }
+  .process-step {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(13,13,11,0.1);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .process-step:last-child { border-right: none; }
+  .process-step:hover { background: var(--off-white); }
+  .process-step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--gold); letter-spacing: 0.2em;
+    margin-bottom: 2rem;
+  }
+  .process-step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .process-step-desc {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem; color: var(--warm-gray); line-height: 1.75;
+  }
+  .process-connector {
+    position: absolute; top: 3rem; right: -1px;
+    width: 2px; height: 30px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    display: none;
+  }
+
+  /* ═══ TOOLS GRID ═══ */
+  .tools-section {
+    padding: 0 3rem 8rem;
+  }
+  .tools-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3rem;
+  }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+    background: rgba(13,13,11,0.1);
+    border: 1px solid rgba(13,13,11,0.1);
+  }
+  .tool-item {
+    background: var(--cream);
+    padding: 2rem 1.5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .tool-item:hover { background: var(--off-white); }
+  .tool-icon {
+    width: 32px; height: 32px; opacity: 0.4;
+    transition: opacity 0.3s;
+  }
+  .tool-item:hover .tool-icon { opacity: 1; }
+  .tool-icon svg { width: 100%; height: 100%; }
+  .tool-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--olive);
+  }
+
+  /* ═══ CTA STRIP ═══ */
+  .cta-strip {
+    background: var(--gold);
+    padding: 4rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cta-strip-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 700; color: var(--ink); line-height: 1.2;
+  }
+  .cta-strip-text em { font-style: italic; }
+  .cta-strip-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--ink); color: var(--cream);
+    padding: 1.1rem 2.5rem; text-decoration: none;
+    border-radius: 0.3rem; flex-shrink: 0;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .cta-strip-link:hover { background: #2a2a20; transform: translateY(-2px); }
+
+  /* ═══ FOOTER ═══ */
+  footer {
+    background: var(--ink);
+    padding: 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.3);
+  }
+  .footer-nav { display: flex; gap: 2rem; }
+  .footer-nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,240,232,0.35); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-nav a:hover { color: var(--gold); }
+  .back-to-top {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,240,232,0.35); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .back-to-top:hover { color: var(--gold); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(3rem);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.35s; }
+  .reveal-delay-4 { transition-delay: 0.5s; }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(2rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes tickerReverse {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .page-hero { padding: 9rem 1.5rem 4rem; }
+    .expertise-intro { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem 3rem; }
+    .deep-dive { padding: 2rem 1.5rem 5rem; }
+    .deep-card { grid-template-columns: 1fr; }
+    .deep-card-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .process-section { padding: 6rem 1.5rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .tools-section { padding: 0 1.5rem 5rem; }
+    .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    .cta-strip { flex-direction: column; gap: 2rem; text-align: center; padding: 3rem 1.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+    .intro-pillars { grid-template-columns: 1fr; }
+    .deep-card-stats { gap: 2rem; }
+  }
+  @media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: 0.6rem; letter-spacing: 0.1em; }
+  }
+
+  /* nav text on dark nav bar */
+  nav .nav-logo { color: var(--cream) !important; }
+  nav .nav-links a { color: var(--cream) !important; opacity: 0.7; }
+  nav .nav-links a:hover, nav .nav-links a.active { opacity: 1 !important; color: var(--gold) !important; }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">N.</a>
+  <div class="nav-links">
+    <a href="about.html">About</a>
+    <a href="expertise.html" class="active">Expertise</a>
+    <a href="work.html">Work</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-circle"></div>
+  <div class="page-hero-circle-2"></div>
+  <p class="page-eyebrow">Areas of mastery — deep &amp; deliberate</p>
+  <h1 class="page-title">
+    What I<br>
+    <em>do best.</em>
+  </h1>
+  <p class="page-sub">
+    Four disciplines. One vision. Every domain Nethanyahu works in is driven by the same core belief — that excellence is never accidental.
+  </p>
+</section>
+
+<!-- TICKER — DARK -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <div class="ticker-item"><span class="ticker-text">Oil &amp; Energy Markets</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Video Editing</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">2D &amp; 3D Animation</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Peace &amp; Diplomacy</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Motion Design</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Strategic Investment</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Storytelling</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Oil &amp; Energy Markets</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Video Editing</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">2D &amp; 3D Animation</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Peace &amp; Diplomacy</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Motion Design</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Strategic Investment</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Storytelling</span><span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- INTRO SECTION -->
+<section class="expertise-intro">
+  <div>
+    <p class="intro-label reveal">The foundation</p>
+    <h2 class="intro-headline reveal reveal-delay-1">
+      Four disciplines.<br>
+      <em>One coherent</em><br>
+      vision.
+    </h2>
+    <p class="intro-body reveal reveal-delay-2">
+      Each domain Nethanyahu inhabits feeds the others. The patience of an investor sharpens a filmmaker's eye. The peacemaker's empathy deepens an animator's humanity. Nothing exists in isolation — everything compounds.
+    </p>
+  </div>
+  <div class="intro-pillars">
+    <div class="intro-pillar reveal">
+      <div class="intro-pillar-num">01</div>
+      <div class="intro-pillar-title">Oil &amp; Energy</div>
+      <div class="intro-pillar-text">12+ years reading the pulse of global energy markets.</div>
+    </div>
+    <div class="intro-pillar reveal reveal-delay-1">
+      <div class="intro-pillar-num">02</div>
+      <div class="intro-pillar-title">Film &amp; Editing</div>
+      <div class="intro-pillar-text">200+ projects. Every frame chosen with intention.</div>
+    </div>
+    <div class="intro-pillar reveal reveal-delay-2">
+      <div class="intro-pillar-num">03</div>
+      <div class="intro-pillar-title">Animation</div>
+      <div class="intro-pillar-text">2D to 3D. Motion as language, not decoration.</div>
+    </div>
+    <div class="intro-pillar reveal reveal-delay-3">
+      <div class="intro-pillar-num">04</div>
+      <div class="intro-pillar-title">Peace Advocacy</div>
+      <div class="intro-pillar-text">The conviction that bridges outlast walls.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEEP DIVE CARDS -->
+<section class="deep-dive">
+
+  <!-- OIL & ENERGY -->
+  <div class="deep-card reveal">
+    <div class="deep-card-left">
+      <div class="deep-card-num">01 / 04</div>
+      <span class="deep-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="7" rx="8" ry="3"/>
+          <path d="M4 7v10c0 1.66 3.58 3 8 3s8-1.34 8-3V7"/>
+          <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+        </svg>
+      </span>
+      <h3 class="deep-card-title">Oil &amp; Energy<br><em style="font-style:italic;color:var(--gold)">Investment</em></h3>
+    </div>
+    <div class="deep-card-right">
+      <div>
+        <p class="deep-card-desc">
+          Navigating the volatile currents of global energy markets demands more than data — it requires a sixth sense for geopolitical tremors. Nethanyahu has spent over a decade developing the frameworks that turn crude futures into clear, profitable conviction. From upstream equity analysis to commodity portfolio structuring, every position is held with measured discipline and informed confidence.
+          <br><br>
+          His edge: the ability to see the human story behind every barrel — the politics, the pipelines, the people — and translate it into actionable strategy.
+        </p>
+        <div class="deep-card-tags">
+          <span class="deep-card-tag">Crude Futures</span>
+          <span class="deep-card-tag">Portfolio Strategy</span>
+          <span class="deep-card-tag">Market Analysis</span>
+          <span class="deep-card-tag">Upstream Equity</span>
+          <span class="deep-card-tag">Geopolitical Risk</span>
+          <span class="deep-card-tag">Commodity Trading</span>
+        </div>
+      </div>
+      <div class="deep-card-stats">
+        <div>
+          <div class="deep-stat-val">12<em>+</em></div>
+          <div class="deep-stat-label">Years active</div>
+        </div>
+        <div>
+          <div class="deep-stat-val">∞</div>
+          <div class="deep-stat-label">Markets tracked</div>
+        </div>
+        <div>
+          <div class="deep-stat-val">1<em>st</em></div>
+          <div class="deep-stat-label">Principle: clarity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO EDITING -->
+  <div class="deep-card reveal reveal-delay-1">
+    <div class="deep-card-left">
+      <div class="deep-card-num">02 / 04</div>
+      <span class="deep-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="15" height="14" rx="2"/>
+          <polygon points="17 8 22 5 22 19 17 16"/>
+          <line x1="7" y1="10" x2="10" y2="10"/>
+          <line x1="7" y1="13" x2="10" y2="13"/>
+        </svg>
+      </span>
+      <h3 class="deep-card-title">Video &amp;<br><em style="font-style:italic;color:var(--gold)">Post-Production</em></h3>
+    </div>
+    <div class="deep-card-right">
+      <div>
+        <p class="deep-card-desc">
+          Editing is not assembly — it is authorship. Nethanyahu approaches every cut with the deliberation of a writer choosing a word. Having worked across feature films, documentary series, brand films, and social content, he has developed an editorial language that is distinctly his own: precise, emotionally intelligent, and rhythmically alive.
+          <br><br>
+          From the chaos of raw rushes to the quiet confidence of a locked cut, he shapes stories that audiences don't just watch — they feel.
+        </p>
+        <div class="deep-card-tags">
+          <span class="deep-card-tag">Premiere Pro</span>
+          <span class="deep-card-tag">DaVinci Resolve</span>
+          <span class="deep-card-tag">Colour Grading</span>
+          <span class="deep-card-tag">Sound Design</span>
+          <span class="deep-card-tag">Feature Editing</span>
+          <span class="deep-card-tag">Brand Film</span>
+        </div>
+      </div>
+      <div class="deep-card-stats">
+        <div>
+          <div class="deep-stat-val">200<em>+</em></div>
+          <div class="deep-stat-label">Projects delivered</div>
+        </div>
+        <div>
+          <div class="deep-stat-val">4<em>K</em></div>
+          <div class="deep-stat-label">Max resolution</div>
+        </div>
+        <div>
+          <div class="deep-stat-val">∞</div>
+          <div class="deep-stat-label">Frames considered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIMATION -->
+  <div class="deep-card reveal reveal-delay-2">
+    <div class="deep-card-left">
+      <div class="deep-card-num">03 / 04</div>
+      <span class="deep-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+      </span>
+      <h3 class="deep-card-title">Animation &amp;<br><em style="font-style:italic;color:var(--gold)">Motion Design</em></h3>
+    </div>
+    <div class="deep-card-right">
+      <div>
+        <p class="deep-card-desc">
+          Movement is thought made visible. In 2D and 3D animation alike, Nethanyahu brings a singular sensitivity to timing, weight, and intention. From expressive character animation to kinetic brand identities, he understands that motion is not decoration — it is the message itself.
+          <br><br>
+          Working primarily in After Effects and Blender, he crafts work that communicates complexity with elegance, and emotion with precision.
+        </p>
+        <div class="deep-card-tags">
+          <span class="deep-card-tag">After Effects</span>
+          <span class="deep-card-tag">Blender</span>
+          <span class="deep-card-tag">2D Animation</span>
+          <span class="deep-card-tag">3D Animation</span>
+          <span class="deep-card-tag">Motion Graphics</span>
+          <span class="deep-card-tag">Character Rigging</span>
+        </div>
+      </div>
+      <div class="deep-card-stats">
+        <div>
+          <div class="deep-stat-val">2<em>D</em></div>
+          <div class="deep-stat-label">Traditional roots</div>
+        </div>
+        <div>
+          <div class="deep-stat-val">3<em>D</em></div>
+          <div class="deep-stat-label">Modern mastery</div>
+        </div>
+        <div>
+          <div class="deep-stat-val">∞</div>
+          <div class="deep-stat-label">Possibilities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PEACE ADVOCACY -->
+  <div class="deep-card reveal reveal-delay-3">
+    <div class="deep-card-left">
+      <div class="deep-card-num">04 / 04</div>
+      <span class="deep-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="2" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a10 10 0 0 1 0 20"/>
+        </svg>
+      </span>
+      <h3 class="deep-card-title">Peace<br><em style="font-style:italic;color:var(--gold)">Advocacy</em></h3>
+    </div>
+    <div class="deep-card-right">
+      <div>
+        <p class="deep-card-desc">
+          For Nethanyahu, peace is not a passive ideal — it is an active discipline. Through documentary storytelling, cross-cultural dialogue facilitation, and creative advocacy, he works to close the distances that conflict widens. His documentary series "Bridges" is a testament to the belief that every wall has a door, and every human story, properly told, has the power to open it.
+          <br><br>
+          He considers this his most important work. Not because it pays the most — but because it matters most.
+        </p>
+        <div class="deep-card-tags">
+          <span class="deep-card-tag">Documentary</span>
+          <span class="deep-card-tag">Cross-Cultural Dialogue</span>
+          <span class="deep-card-tag">Script Writing</span>
+          <span class="deep-card-tag">Advocacy Campaigns</span>
+          <span class="deep-card-tag">Storytelling</span>
+          <span class="deep-card-tag">Diplomacy</span>
+        </div>
+      </div>
+      <div class="deep-card-stats">
+        <div>
+          <div class="deep-stat-val">∞</div>
+          <div class="deep-stat-label">Passion invested</div>
+        </div>
+        <div>
+          <div class="deep-stat-val">0</div>
+          <div class="deep-stat-label">Walls left unquestioned</div>
+        </div>
+        <div>
+          <div class="deep-stat-val">1</div>
+          <div class="deep-stat-label">Shared humanity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SKILLS SCROLL -->
+<div class="skills-scroll-section">
+  <div class="skills-row">
+    <div class="skills-track">
+      <span class="skill-item"><span class="skill-name">Video Editing</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Oil Markets</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">2D Animation</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Peace Advocacy</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Motion Design</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">3D Animation</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Portfolio Strategy</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Colour Grading</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Video Editing</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Oil Markets</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">2D Animation</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Peace Advocacy</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Motion Design</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">3D Animation</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Portfolio Strategy</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Colour Grading</span><span class="skill-sep">••</span></span>
+    </div>
+  </div>
+  <div class="skills-row">
+    <div class="skills-track rev">
+      <span class="skill-item"><span class="skill-name">Storytelling</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Commodity Trading</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">After Effects</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Blender</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">DaVinci Resolve</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Sound Design</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Script Writing</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Risk Analysis</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Storytelling</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Commodity Trading</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">After Effects</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Blender</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">DaVinci Resolve</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Sound Design</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Script Writing</span><span class="skill-sep">••</span></span>
+      <span class="skill-item"><span class="skill-name">Risk Analysis</span><span class="skill-sep">••</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS SECTION -->
+<section class="process-section">
+  <p class="process-label reveal">How I work</p>
+  <h2 class="process-headline reveal reveal-delay-1">
+    Deliberate by design.<br>
+    <em>Intuitive</em> by nature.
+  </h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="process-step-num">Step 01</div>
+      <div class="process-step-title">Listen &amp; Understand</div>
+      <div class="process-step-desc">Every engagement begins with genuine curiosity. What does the project actually need? What is the deeper goal behind the stated brief?</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="process-step-num">Step 02</div>
+      <div class="process-step-title">Research &amp; Map</div>
+      <div class="process-step-desc">Whether it's a market or a screenplay, Nethanyahu maps the full landscape before making a move. Context is everything.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="process-step-num">Step 03</div>
+      <div class="process-step-title">Create &amp; Refine</div>
+      <div class="process-step-desc">The craft phase: where ideas become reality. Iterative, honest, and relentless. No output leaves without earning its place.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="process-step-num">Step 04</div>
+      <div class="process-step-title">Deliver &amp; Stand Behind</div>
+      <div class="process-step-desc">Work delivered is work owned. Nethanyahu stands behind every project — in film, in finance, and in life.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS GRID -->
+<section class="tools-section">
+  <p class="tools-label reveal">The toolkit</p>
+  <div class="tools-grid">
+    <div class="tool-item reveal">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+      <span class="tool-name">Premiere Pro</span>
+    </div>
+    <div class="tool-item reveal reveal-delay-1">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+      <span class="tool-name">DaVinci Resolve</span>
+    </div>
+    <div class="tool-item reveal reveal-delay-2">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+      <span class="tool-name">After Effects</span>
+    </div>
+    <div class="tool-item reveal reveal-delay-1">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+      <span class="tool-name">Blender</span>
+    </div>
+    <div class="tool-item reveal reveal-delay-2">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+      <span class="tool-name">Market Charts</span>
+    </div>
+    <div class="tool-item reveal reveal-delay-3">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <span class="tool-name">Script Writing</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER — LIGHT -->
+<div class="ticker-wrap light">
+  <div class="ticker-inner reverse">
+    <div class="ticker-item"><span class="ticker-text">Peace is the ultimate investment</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Energy. Vision. Motion.</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Markets &amp; Masterpieces</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Build bridges, not walls</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Frame by frame. Deal by deal.</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Peace is the ultimate investment</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Energy. Vision. Motion.</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Markets &amp; Masterpieces</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Build bridges, not walls</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Frame by frame. Deal by deal.</span><span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <p class="cta-strip-text reveal">Have a project in mind?<br><em>Let's make it real.</em></p>
+  <a class="cta-strip-link" href="contact.html">Get in touch →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-copy">© 2024 Nethanyahu. All rights reserved.</p>
+  <nav class="footer-nav">
+    <a href="about.html">About</a>
+    <a href="expertise.html" style="opacity:1;color:var(--gold)">Expertise</a>
+    <a href="work.html">Work</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a class="back-to-top" href="#" id="backTop">↑ Back to top</a>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button, .deep-card, .process-step, .tool-item').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+
+  // SCROLL REVEAL
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+
+  // BACK TO TOP
+  document.getElementById('backTop').addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

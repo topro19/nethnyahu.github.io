@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Nethanyahu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --ink: #0D0D0B;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --olive: #4A5240;
+    --rust: #B85C2C;
+    --sage: #8BA888;
+    --warm-gray: #B8B2A8;
+    --off-white: #FAF8F4;
+    --dark-surface: #141410;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--ink);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.25s, height 0.25s, background 0.25s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    opacity: 0.5;
+  }
+  body.hovering .cursor { width: 48px; height: 48px; background: var(--gold); }
+  body.hovering .cursor-ring { width: 60px; height: 60px; opacity: 0; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 3rem;
+    background: rgba(13,13,11,0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    box-shadow: 0 6px 24px rgba(13,13,11,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none; opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { opacity: 1; }
+
+  /* HERO — CONTACT INTRO */
+  #contact-hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 3rem 4rem;
+    position: relative; overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-circle {
+    position: absolute; top: -15vw; right: -10vw;
+    width: 55vw; height: 55vw;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.2);
+    pointer-events: none;
+    animation: spin 60s linear infinite;
+  }
+  .hero-circle-2 {
+    position: absolute; top: -5vw; right: 0;
+    width: 35vw; height: 35vw;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.15);
+    pointer-events: none;
+    animation: spin 40s linear infinite reverse;
+  }
+  .hero-circle-3 {
+    position: absolute; bottom: -20vw; left: -10vw;
+    width: 45vw; height: 45vw;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.07);
+    pointer-events: none;
+    animation: spin 80s linear infinite;
+  }
+  .contact-hero-tag {
+    position: absolute; top: 28%; right: 8%;
+    background: var(--gold); color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.5rem 1rem; border-radius: 2rem;
+    opacity: 0; animation: fadeIn 0.8s 1.4s forwards;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 10vw, 10rem);
+    line-height: 0.9; font-weight: 900;
+    color: var(--cream);
+    opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    margin-top: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem; color: rgba(245,240,232,0.5); max-width: 400px;
+    line-height: 1.8; letter-spacing: 0.03em;
+    opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .hero-scroll {
+    position: absolute; right: 3rem; bottom: 4rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    opacity: 0; animation: fadeIn 1s 1.4s forwards;
+  }
+  .hero-scroll span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    writing-mode: vertical-rl; color: rgba(245,240,232,0.35);
+  }
+  .scroll-line {
+    width: 1px; height: 60px; background: rgba(245,240,232,0.25);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--ink);
+    padding: 1.1rem 0; overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .ticker-wrap.light {
+    background: var(--gold-light);
+  }
+  .ticker-inner {
+    display: flex; gap: 0; width: max-content;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-inner.reverse { animation: tickerReverse 22s linear infinite; }
+  .ticker-item {
+    display: flex; align-items: center; gap: 2.5rem;
+    padding: 0 2.5rem; white-space: nowrap;
+  }
+  .ticker-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-style: italic; color: var(--cream);
+    opacity: 0.7;
+  }
+  .ticker-wrap.light .ticker-text {
+    color: var(--ink); opacity: 0.8;
+    font-family: 'Syne', sans-serif; font-style: normal;
+    font-weight: 700; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .ticker-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .ticker-wrap.light .ticker-dot { background: var(--ink); }
+
+  /* CONTACT CHANNELS */
+  #channels {
+    padding: 8rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+  }
+  .channels-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .channels-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 700; line-height: 1.1; color: var(--ink);
+  }
+  .channels-headline em { font-style: italic; color: var(--olive); }
+  .channels-body {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; line-height: 1.85; color: var(--olive);
+    margin-top: 2rem;
+  }
+  .channel-grid {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .channel-item {
+    border-top: 1px solid rgba(13,13,11,0.12);
+    padding: 2rem 0;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: padding-left 0.3s;
+    cursor: none;
+  }
+  .channel-item:last-child { border-bottom: 1px solid rgba(13,13,11,0.12); }
+  .channel-item:hover { padding-left: 0.75rem; }
+  .channel-left { display: flex; flex-direction: column; gap: 0.4rem; }
+  .channel-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .channel-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--ink);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .channel-value:hover { color: var(--gold); }
+  .channel-desc {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem; color: var(--warm-gray); margin-top: 0.2rem;
+  }
+  .channel-arrow {
+    font-size: 1.2rem; color: var(--warm-gray);
+    transition: color 0.2s, transform 0.3s;
+  }
+  .channel-item:hover .channel-arrow { color: var(--gold); transform: translateX(4px); }
+
+  /* FORM SECTION */
+  #form-section {
+    background: var(--ink);
+    padding: 8rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .form-bg-circle {
+    position: absolute; top: -30%; right: -15%;
+    width: 60vw; height: 60vw; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.07);
+    pointer-events: none;
+  }
+  .form-bg-circle-2 {
+    position: absolute; bottom: -20%; left: -10%;
+    width: 40vw; height: 40vw; border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.05);
+    pointer-events: none;
+  }
+  .form-inner {
+    max-width: 700px;
+    position: relative; z-index: 1;
+  }
+  .form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem; display: block;
+  }
+  .form-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900; line-height: 0.95; color: var(--cream);
+    margin-bottom: 3.5rem;
+  }
+  .form-headline em { font-style: italic; color: var(--gold); }
+
+  .form-row { margin-bottom: 0; }
+  .form-field {
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 0;
+    transition: border-color 0.3s;
+  }
+  .form-field:focus-within { border-color: var(--gold); }
+  .form-field label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); display: block;
+    padding-top: 2rem;
+  }
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    width: 100%;
+    background: transparent;
+    border: none; outline: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 400;
+    color: var(--cream);
+    padding: 0.6rem 0 1.5rem;
+    caret-color: var(--gold);
+    cursor: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: rgba(245,240,232,0.2);
+    font-style: italic;
+  }
+  .form-field textarea {
+    resize: none; height: 120px;
+    font-size: 1.1rem; line-height: 1.6;
+  }
+  .form-field select {
+    color: rgba(245,240,232,0.4);
+    font-style: italic;
+    cursor: none;
+  }
+  .form-field select option { background: var(--ink); color: var(--cream); }
+
+  .form-two-col {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  }
+
+  .form-submit-row {
+    margin-top: 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 2rem;
+  }
+  .form-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.25); max-width: 220px; line-height: 1.7;
+  }
+  .form-btn {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: var(--gold); color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1.1rem 2.5rem; border-radius: 0.3rem;
+    border: none; cursor: none;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .form-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .form-btn .btn-arrow { transition: transform 0.3s; }
+  .form-btn:hover .btn-arrow { transform: translateX(4px); }
+
+  /* SUCCESS MESSAGE */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .form-success.visible { display: block; }
+  .form-success-glyph {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-style: italic; color: var(--gold);
+    line-height: 1; margin-bottom: 1.5rem;
+  }
+  .form-success-msg {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; color: rgba(245,240,232,0.6); line-height: 1.7;
+  }
+
+  /* AVAILABILITY STRIP */
+  #availability {
+    padding: 6rem 3rem;
+    background: var(--off-white);
+    position: relative; overflow: hidden;
+  }
+  .avail-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 16vw, 18rem); font-weight: 900; font-style: italic;
+    color: rgba(13,13,11,0.03); white-space: nowrap; pointer-events: none;
+    user-select: none;
+  }
+  .avail-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .avail-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .avail-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700; line-height: 1.15; color: var(--ink);
+  }
+  .avail-headline em { font-style: italic; color: var(--olive); }
+  .avail-body {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; line-height: 1.85; color: var(--olive);
+    margin-top: 1.5rem;
+  }
+  .avail-status-grid {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .avail-status-item {
+    border-top: 1px solid rgba(13,13,11,0.12);
+    padding: 1.75rem 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .avail-status-item:last-child { border-bottom: 1px solid rgba(13,13,11,0.12); }
+  .avail-status-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--ink);
+  }
+  .avail-status-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.35rem 0.9rem; border-radius: 2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .avail-status-badge.open {
+    background: rgba(139,168,136,0.2); color: var(--sage);
+    border: 1px solid rgba(139,168,136,0.3);
+  }
+  .avail-status-badge.limited {
+    background: rgba(201,168,76,0.15); color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .avail-status-badge.closed {
+    background: rgba(184,92,44,0.1); color: var(--rust);
+    border: 1px solid rgba(184,92,44,0.2);
+  }
+  .status-dot {
+    width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+  }
+  .open .status-dot { background: var(--sage); animation: pulse 2s infinite; }
+  .limited .status-dot { background: var(--gold); animation: pulse 2.5s infinite; }
+  .closed .status-dot { background: var(--rust); }
+
+  /* FAQ */
+  #faq {
+    padding: 8rem 3rem;
+    background: var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .faq-bg-circle {
+    position: absolute; bottom: -25%; left: -15%;
+    width: 55vw; height: 55vw; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.06);
+    pointer-events: none;
+  }
+  .faq-inner {
+    max-width: 760px;
+    position: relative; z-index: 1;
+  }
+  .faq-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3rem;
+  }
+  .faq-item {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    overflow: hidden;
+  }
+  .faq-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .faq-question {
+    width: 100%; background: none; border: none;
+    padding: 2rem 0;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: none; text-align: left;
+  }
+  .faq-q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--cream);
+    line-height: 1.3;
+  }
+  .faq-icon {
+    font-size: 1.4rem; color: var(--gold);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    flex-shrink: 0; margin-left: 2rem;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .faq-item.open .faq-answer { max-height: 300px; }
+  .faq-a-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem; color: rgba(245,240,232,0.5);
+    line-height: 1.8; padding-bottom: 2rem;
+  }
+
+  /* PHILOSOPHY STRIP */
+  #philosophy-strip {
+    padding: 10rem 3rem;
+    background: var(--off-white);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .phil-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 18vw, 20rem); font-weight: 900; font-style: italic;
+    color: rgba(13,13,11,0.04); white-space: nowrap; pointer-events: none;
+    user-select: none;
+  }
+  .phil-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .phil-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--ink); max-width: 900px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .phil-quote em { font-style: italic; color: var(--gold); }
+  .phil-attr {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--warm-gray); margin-top: 2.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 4rem 3rem;
+    position: relative;
+  }
+  .footer-inner {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.3);
+  }
+  .footer-nav {
+    display: flex; gap: 2rem;
+  }
+  .footer-nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,240,232,0.35); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-nav a:hover { color: var(--gold); }
+  .back-to-top {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,240,232,0.35); text-decoration: none; cursor: none;
+    transition: color 0.2s;
+  }
+  .back-to-top:hover { color: var(--gold); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(3rem);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.35s; }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(2rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes tickerReverse {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.4; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    #contact-hero { padding: 0 1.5rem 3rem; }
+    .contact-hero-tag { display: none; }
+    #channels { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+    #form-section { padding: 5rem 1.5rem; }
+    .form-two-col { grid-template-columns: 1fr; gap: 0; }
+    .form-submit-row { flex-direction: column; align-items: flex-start; }
+    #availability { padding: 5rem 1.5rem; }
+    .avail-inner { grid-template-columns: 1fr; gap: 3rem; }
+    #faq { padding: 5rem 1.5rem; }
+    #philosophy-strip { padding: 6rem 1.5rem; }
+    footer { padding: 3rem 1.5rem; }
+    .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-nav { flex-wrap: wrap; justify-content: center; }
+  }
+
+  /* nav text on dark nav bar */
+  nav .nav-logo { color: var(--cream) !important; }
+  nav .nav-links a { color: var(--cream) !important; opacity: 0.7; }
+  nav .nav-links a:hover, nav .nav-links a.active { opacity: 1 !important; color: var(--gold) !important; }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">N.</a>
+  <div class="nav-links">
+    <a href="about.html">About</a>
+    <a href="expertise.html">Expertise</a>
+    <a href="work.html">Work</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="contact-hero">
+  <div class="hero-circle"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-circle-3"></div>
+  <div class="contact-hero-tag">Open to collaboration 🤝</div>
+
+  <p class="hero-eyebrow">Nethanyahu — Contact</p>
+  <h1 class="hero-title">
+    Let's<br>
+    <em>connect.</em>
+  </h1>
+  <p class="hero-sub">
+    Film projects. Energy investments. Peace initiatives.<br>
+    Every great partnership starts with a conversation.
+  </p>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER 1 -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <div class="ticker-item"><span class="ticker-text">Oil &amp; Energy Markets</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Video Editing</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">2D &amp; 3D Animation</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Peace &amp; Diplomacy</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Motion Design</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Strategic Investment</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Storytelling</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Oil &amp; Energy Markets</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Video Editing</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">2D &amp; 3D Animation</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Peace &amp; Diplomacy</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Motion Design</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Strategic Investment</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Storytelling</span><span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- CHANNELS -->
+<section id="channels">
+  <div>
+    <p class="channels-label reveal">How to reach me</p>
+    <h2 class="channels-headline reveal reveal-delay-1">
+      Direct lines<br>
+      for <em>real</em><br>
+      conversations.
+    </h2>
+    <p class="channels-body reveal reveal-delay-2">
+      Nethanyahu values genuine connection over transactional exchange. Whether you're a filmmaker, an investor, a diplomat, or simply someone with a compelling idea — reach out directly.
+    </p>
+  </div>
+
+  <div class="channel-grid">
+    <div class="channel-item reveal">
+      <div class="channel-left">
+        <span class="channel-type">Email</span>
+        <a class="channel-value" href="mailto:hello@nethanyahu.com">hello@nethanyahu.com</a>
+        <span class="channel-desc">Best for detailed proposals & project briefs</span>
+      </div>
+      <span class="channel-arrow">→</span>
+    </div>
+    <div class="channel-item reveal reveal-delay-1">
+      <div class="channel-left">
+        <span class="channel-type">LinkedIn</span>
+        <a class="channel-value" href="#">/in/nethanyahu</a>
+        <span class="channel-desc">Investment & professional enquiries</span>
+      </div>
+      <span class="channel-arrow">→</span>
+    </div>
+    <div class="channel-item reveal reveal-delay-2">
+      <div class="channel-left">
+        <span class="channel-type">Instagram</span>
+        <a class="channel-value" href="#">@nethanyahu</a>
+        <span class="channel-desc">Creative work, film & motion design</span>
+      </div>
+      <span class="channel-arrow">→</span>
+    </div>
+    <div class="channel-item reveal reveal-delay-3">
+      <div class="channel-left">
+        <span class="channel-type">Response time</span>
+        <span class="channel-value" style="cursor:default;">Within 48 hours</span>
+        <span class="channel-desc">Every message is read personally</span>
+      </div>
+      <span class="channel-arrow" style="color:var(--gold);">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER 2 — Light -->
+<div class="ticker-wrap light">
+  <div class="ticker-inner reverse">
+    <div class="ticker-item"><span class="ticker-text">Peace is the ultimate investment</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Energy. Vision. Motion.</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Markets &amp; Masterpieces</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Build bridges, not walls</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Frame by frame. Deal by deal.</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Peace is the ultimate investment</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Energy. Vision. Motion.</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Markets &amp; Masterpieces</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Build bridges, not walls</span><span class="ticker-dot"></span></div>
+    <div class="ticker-item"><span class="ticker-text">Frame by frame. Deal by deal.</span><span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- CONTACT FORM -->
+<section id="form-section">
+  <div class="form-bg-circle"></div>
+  <div class="form-bg-circle-2"></div>
+
+  <div class="form-inner">
+    <span class="form-label reveal">Send a message</span>
+    <h2 class="form-headline reveal reveal-delay-1">
+      Start a<br>
+      <em>conversation.</em>
+    </h2>
+
+    <div id="contactForm">
+      <div class="form-two-col">
+        <div class="form-field reveal reveal-delay-1">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" placeholder="Your name" autocomplete="off">
+        </div>
+        <div class="form-field reveal reveal-delay-2">
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" placeholder="Family name" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-field reveal reveal-delay-1">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="off">
+      </div>
+      <div class="form-field reveal reveal-delay-2">
+        <label for="subject">I'm reaching out about</label>
+        <select id="subject">
+          <option value="" disabled selected>Select a topic…</option>
+          <option value="film">Film / Video Project</option>
+          <option value="investment">Oil &amp; Energy Investment</option>
+          <option value="animation">Animation / Motion Design</option>
+          <option value="peace">Peace Initiative / Advocacy</option>
+          <option value="collab">General Collaboration</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="form-field reveal reveal-delay-3">
+        <label for="message">Your message</label>
+        <textarea id="message" placeholder="Tell me about your project, your vision, or simply say hello…"></textarea>
+      </div>
+      <div class="form-submit-row reveal reveal-delay-3">
+        <p class="form-note">All messages are read personally. No spam, no bots, no ghosting.</p>
+        <button class="form-btn" id="submitBtn" onclick="handleSubmit()">
+          Send message <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-glyph">✦</div>
+      <p class="form-success-msg">Message received. Nethanyahu will be in touch within 48 hours.<br>In the meantime — keep building something meaningful.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABILITY -->
+<section id="availability">
+  <div class="avail-bg-text">Open</div>
+  <div class="avail-inner">
+    <div>
+      <p class="avail-label reveal">Current availability</p>
+      <h2 class="avail-headline reveal reveal-delay-1">
+        What I'm<br>
+        <em>open</em> to<br>
+        right now.
+      </h2>
+      <p class="avail-body reveal reveal-delay-2">
+        Nethanyahu takes on a selective number of projects each quarter to ensure full attention and real impact. Here's where the doors are open.
+      </p>
+    </div>
+    <div class="avail-status-grid">
+      <div class="avail-status-item reveal">
+        <span class="avail-status-name">Film & Video Projects</span>
+        <span class="avail-status-badge open"><span class="status-dot"></span> Open</span>
+      </div>
+      <div class="avail-status-item reveal reveal-delay-1">
+        <span class="avail-status-name">Oil Investment Consulting</span>
+        <span class="avail-status-badge limited"><span class="status-dot"></span> Limited</span>
+      </div>
+      <div class="avail-status-item reveal reveal-delay-2">
+        <span class="avail-status-name">Animation & Motion Design</span>
+        <span class="avail-status-badge open"><span class="status-dot"></span> Open</span>
+      </div>
+      <div class="avail-status-item reveal reveal-delay-3">
+        <span class="avail-status-name">Speaking Engagements</span>
+        <span class="avail-status-badge limited"><span class="status-dot"></span> Limited</span>
+      </div>
+      <div class="avail-status-item reveal reveal-delay-3">
+        <span class="avail-status-name">Full-Time Roles</span>
+        <span class="avail-status-badge closed"><span class="status-dot"></span> Closed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-bg-circle"></div>
+  <div class="faq-inner">
+    <p class="faq-label reveal">Common questions</p>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What kind of film projects do you work on?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-a-text">Nethanyahu works across documentary, short film, brand films, and feature editing. His particular passion lies in projects that blend visual storytelling with social meaning — especially those touching on peace, identity, and the human condition.</p>
+      </div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Do you accept international investment clients?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-a-text">Yes. Nethanyahu has worked with clients and partners across the Middle East, Europe, and West Africa. Energy markets don't recognise borders — neither does good strategy. All initial consultations are conducted via secure video call.</p>
+      </div>
+    </div>
+    <div class="faq-item reveal reveal-delay-2">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What is your typical project timeline?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-a-text">It depends entirely on scope. A motion design reel might take 2–4 weeks. A feature film edit could run 3–6 months. Investment consulting is ongoing. Send a brief overview in your message and Nethanyahu will give you a realistic read on timing.</p>
+      </div>
+    </div>
+    <div class="faq-item reveal reveal-delay-3">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Are you available for peace &amp; diplomacy work?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-a-text">Peace advocacy is a personal calling, not a service. Nethanyahu participates in initiatives, panels, and media projects that genuinely advance dialogue and reconciliation. If your project aligns with that mission, he wants to hear from you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY STRIP -->
+<section id="philosophy-strip">
+  <div class="phil-bg-text">Connect</div>
+  <p class="phil-label reveal">A final thought</p>
+  <blockquote class="phil-quote reveal reveal-delay-1">
+    "The most powerful investments are the ones that make the world <em>quieter, fairer,</em> and more human."
+  </blockquote>
+  <p class="phil-attr reveal reveal-delay-2">— Nethanyahu</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2024 Nethanyahu. All rights reserved.</p>
+    <nav class="footer-nav">
+      <a href="about.html">About</a>
+      <a href="expertise.html">Expertise</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html" style="opacity:1;color:var(--gold)">Contact</a>
+    </nav>
+    <a class="back-to-top" id="backToTop" href="#">↑ Back to top</a>
+  </div>
+</footer>
+
+<script>
+  // CUSTOM CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button, .channel-item, .faq-question, .avail-status-item').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+
+  // PARALLAX HERO CIRCLES
+  document.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    const c1 = document.querySelector('.hero-circle');
+    const c2 = document.querySelector('.hero-circle-2');
+    if (c1) c1.style.transform = `rotate(${x}deg) translateY(${y * 0.5}px)`;
+    if (c2) c2.style.transform = `rotate(${-x * 1.5}deg) translateY(${-y * 0.8}px)`;
+  });
+
+  // SCROLL REVEAL
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // BACK TO TOP
+  document.getElementById('backToTop').addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // FAQ ACCORDION
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // FORM SUBMIT
+  function handleSubmit() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!fname || !email || !message) {
+      // Simple shake for empty fields
+      const btn = document.getElementById('submitBtn');
+      btn.style.transform = 'translateX(-6px)';
+      setTimeout(() => btn.style.transform = 'translateX(6px)', 100);
+      setTimeout(() => btn.style.transform = 'translateX(0)', 200);
+      return;
+    }
+
+    document.getElementById('contactForm').style.opacity = '0';
+    document.getElementById('contactForm').style.transform = 'translateY(-1rem)';
+    document.getElementById('contactForm').style.transition = 'opacity 0.4s, transform 0.4s';
+
+    setTimeout(() => {
+      document.getElementById('contactForm').style.display = 'none';
+      const success = document.getElementById('formSuccess');
+      success.style.display = 'block';
+      requestAnimationFrame(() => success.classList.add('visible'));
+    }, 400);
+  }
+
+  // Select styling — update color when chosen
+  const sel = document.getElementById('subject');
+  sel.addEventListener('change', () => {
+    sel.style.color = 'var(--cream)';
+    sel.style.fontStyle = 'normal';
+  });
+</script>
+</body>
+</html>

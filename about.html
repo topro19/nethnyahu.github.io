@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Nethanyahu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #F5F0E8; --ink: #0D0D0B; --gold: #C9A84C; --gold-light: #E8C97A;
+    --olive: #4A5240; --rust: #B85C2C; --sage: #8BA888; --warm-gray: #B8B2A8;
+    --off-white: #FAF8F4; --dark-surface: #141410;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font-family: 'Syne', sans-serif; cursor: none; overflow-x: hidden; }
+
+  /* CURSOR */
+  .cursor { width: 12px; height: 12px; background: var(--ink); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .25s, height .25s, background .25s; mix-blend-mode: multiply; }
+  .cursor-ring { width: 40px; height: 40px; border: 1.5px solid var(--ink); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width .3s, height .3s; opacity: 0.5; }
+  body.hovering .cursor { width: 48px; height: 48px; background: var(--gold); }
+  body.hovering .cursor-ring { width: 60px; height: 60px; opacity: 0; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 3rem; background: rgba(13,13,11,0.95); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(201,168,76,0.25); box-shadow: 0 6px 24px rgba(13,13,11,0.08); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); text-decoration: none; opacity: 0.6; transition: opacity 0.2s; }
+  .nav-links a:hover, .nav-links a.active { opacity: 1; }
+  .nav-links a.active::after { content: ''; display: block; height: 1px; background: var(--gold); margin-top: 3px; }
+
+  /* PAGE HEADER */
+  .page-header {
+    min-height: 60vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative; overflow: hidden;
+    background: var(--cream);
+  }
+  /* removed oversized About watermark — bled under fixed nav on scroll */
+  .page-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 8rem); font-weight: 900; line-height: 0.9;
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .page-title em { font-style: italic; color: var(--gold); }
+
+  /* DIVIDER LINE */
+  .divider { width: 100%; height: 1px; background: rgba(13,13,11,0.1); }
+
+  /* ABOUT INTRO */
+  .about-intro {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 6rem;
+    padding: 6rem 3rem;
+    align-items: start;
+  }
+  .about-intro-label {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); position: sticky; top: 8rem;
+  }
+  .about-intro-content {}
+  .about-intro-lead {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.8rem); font-weight: 700; line-height: 1.2;
+    color: var(--ink); margin-bottom: 2.5rem;
+  }
+  .about-intro-lead em { font-style: italic; color: var(--olive); }
+  .about-intro-body {
+    font-family: 'Syne', sans-serif; font-size: 1.05rem; line-height: 1.9; color: var(--olive);
+    max-width: 660px;
+  }
+  .about-intro-body p + p { margin-top: 1.5rem; }
+
+  /* STATS BAND */
+  .stats-band {
+    background: var(--ink);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-block {
+    padding: 4rem 3rem; border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-block:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900; color: var(--cream); line-height: 1;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(245,240,232,0.4); margin-top: 1rem;
+  }
+
+  /* TIMELINE */
+  .timeline-section {
+    padding: 7rem 3rem;
+  }
+  .timeline-header {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4rem;
+  }
+  .timeline {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border-top: 1px solid rgba(13,13,11,0.1);
+  }
+  .timeline-item {
+    padding: 3rem 3rem 3rem 0;
+    border-bottom: 1px solid rgba(13,13,11,0.1);
+    display: grid; grid-template-columns: 80px 1fr; gap: 2rem;
+  }
+  .timeline-item:nth-child(even) { padding: 3rem 0 3rem 3rem; border-left: 1px solid rgba(13,13,11,0.1); }
+  .timeline-year {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em;
+    color: var(--gold); padding-top: 0.3rem;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .timeline-desc {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; line-height: 1.75; color: var(--olive);
+  }
+
+  /* VALUES */
+  .values-section {
+    padding: 6rem 3rem;
+    background: var(--off-white);
+  }
+  .values-label {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3rem;
+  }
+  .values-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem;
+  }
+  .value-item {}
+  .value-num {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--gold); letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+  }
+  .value-title {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--ink);
+    margin-bottom: 0.75rem; line-height: 1.2;
+  }
+  .value-desc {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; line-height: 1.75; color: var(--olive);
+  }
+
+  /* CTA BAND */
+  .cta-band {
+    padding: 6rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--ink);
+  }
+  .cta-band-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 4rem); font-weight: 900; color: var(--cream); line-height: 1.1;
+  }
+  .cta-band-text em { font-style: italic; color: var(--gold); }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: var(--gold); color: var(--ink);
+    font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1.1rem 2.5rem; border-radius: 0.3rem; text-decoration: none; white-space: nowrap;
+    transition: background 0.3s, transform 0.3s; flex-shrink: 0; margin-left: 4rem;
+  }
+  .cta-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); padding: 2rem 3rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(245,240,232,0.3); }
+  .footer-nav { display: flex; gap: 2rem; }
+  .footer-nav a { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-nav a:hover { color: var(--gold); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(2.5rem); transition: opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.32s; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .page-header { padding: 0 1.5rem 4rem; }
+    .about-intro { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.5rem; }
+    .about-intro-label { position: static; }
+    .stats-band { grid-template-columns: 1fr 1fr; }
+    .stat-block { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .timeline { grid-template-columns: 1fr; }
+    .timeline-item:nth-child(even) { padding: 3rem 0; border-left: none; }
+    .values-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .timeline-section, .values-section { padding: 5rem 1.5rem; }
+    .cta-band { flex-direction: column; gap: 2.5rem; align-items: flex-start; padding: 4rem 1.5rem; }
+    .cta-btn { margin-left: 0; }
+    footer { flex-direction: column; gap: 1.5rem; padding: 2rem 1.5rem; }
+  }
+
+  /* nav text on dark nav bar */
+  nav .nav-logo { color: var(--cream) !important; }
+  nav .nav-links a { color: var(--cream) !important; opacity: 0.7; }
+  nav .nav-links a:hover, nav .nav-links a.active { opacity: 1 !important; color: var(--gold) !important; }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">N.</a>
+  <div class="nav-links">
+    <a href="about.html" class="active">About</a>
+    <a href="expertise.html">Expertise</a>
+    <a href="work.html">Work</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<header class="page-header">
+  <p class="page-eyebrow">The person behind the work</p>
+  <h1 class="page-title">Who is<br><em>Nethanyahu.</em></h1>
+</header>
+
+<div class="divider"></div>
+
+<section class="about-intro">
+  <p class="about-intro-label reveal">Background</p>
+  <div class="about-intro-content">
+    <h2 class="about-intro-lead reveal reveal-delay-1">
+      A rare breed — someone who moves between<br>
+      boardrooms and editing suites<br>
+      with <em>equal confidence.</em>
+    </h2>
+    <div class="about-intro-body reveal reveal-delay-2">
+      <p>Nethanyahu exists at the intersection of commerce and creativity — a space most people pass through, but few choose to inhabit. His career has never followed a straight line because he was never interested in one.</p>
+      <p>He entered the energy markets at a time when few outside the sector understood their true volatility. He found the rhythm of crude futures — its tension, its patience, its ruthless clarity — not unlike the rhythm of editing a film. Both require you to read what's not there.</p>
+      <p>From animation studios in the early hours to market desks by morning, Nethanyahu built his life around a single conviction: that the most compelling things in the world sit at the edge of two disciplines, not safely inside one.</p>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="stat-block reveal">
+    <div class="stat-num">12<span>+</span></div>
+    <div class="stat-label">Years in oil investment</div>
+  </div>
+  <div class="stat-block reveal reveal-delay-1">
+    <div class="stat-num">200<span>+</span></div>
+    <div class="stat-label">Video projects delivered</div>
+  </div>
+  <div class="stat-block reveal reveal-delay-2">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Core disciplines mastered</div>
+  </div>
+  <div class="stat-block reveal reveal-delay-3">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Passion for peace</div>
+  </div>
+</div>
+
+<section class="timeline-section">
+  <p class="timeline-header reveal">Journey</p>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <span class="timeline-year">2010</span>
+      <div>
+        <p class="timeline-title">First steps into energy markets</p>
+        <p class="timeline-desc">Began analysing crude futures and upstream equity, developing a framework for reading commodity volatility as narrative rather than noise.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-1">
+      <span class="timeline-year">2013</span>
+      <div>
+        <p class="timeline-title">Found the edit suite</p>
+        <p class="timeline-desc">Took on his first video editing commissions, realising that building a film sequence and building a trade thesis shared the same grammar.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <span class="timeline-year">2016</span>
+      <div>
+        <p class="timeline-title">Animation &amp; motion design</p>
+        <p class="timeline-desc">Expanded into 2D and 3D animation — After Effects, Blender — drawn to the power of movement to communicate before a word is spoken.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-1">
+      <span class="timeline-year">2019</span>
+      <div>
+        <p class="timeline-title">Peace advocacy work begins</p>
+        <p class="timeline-desc">Began channelling his platform and resources toward conflict resolution initiatives, believing that diplomacy is the ultimate long-term investment.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <span class="timeline-year">2022</span>
+      <div>
+        <p class="timeline-title">Documentary series — Bridges</p>
+        <p class="timeline-desc">Produced and directed Bridges, a multi-part documentary series exploring grassroots peace initiatives across three continents.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-1">
+      <span class="timeline-year">Now</span>
+      <div>
+        <p class="timeline-title">Bringing all of it together</p>
+        <p class="timeline-desc">Operating across energy investment, film, animation, and advocacy — building work that is simultaneously commercially rigorous and deeply human.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values-section">
+  <p class="values-label reveal">What drives him</p>
+  <div class="values-grid">
+    <div class="value-item reveal">
+      <p class="value-num">01</p>
+      <h3 class="value-title">Complexity is the point</h3>
+      <p class="value-desc">Simple narratives are comfortable. Nethanyahu is drawn to the complicated, the layered — in markets, in stories, in people. That's where the real signal lives.</p>
+    </div>
+    <div class="value-item reveal reveal-delay-1">
+      <p class="value-num">02</p>
+      <h3 class="value-title">Commerce serves humanity</h3>
+      <p class="value-desc">Every investment thesis, every edited frame, every animated sequence is ultimately in service of one question: does this make the world more legible and humane?</p>
+    </div>
+    <div class="value-item reveal reveal-delay-2">
+      <p class="value-num">03</p>
+      <h3 class="value-title">Peace is infrastructure</h3>
+      <p class="value-desc">Not a luxury, not an aspiration — a prerequisite. Nethanyahu treats peace-building with the same rigour he brings to portfolio construction.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <p class="cta-band-text">Ready to explore<br>the <em>work?</em></p>
+  <a class="cta-btn" href="work.html">View Selected Work →</a>
+</div>
+
+<footer>
+  <p class="footer-copy">© 2024 Nethanyahu. All rights reserved.</p>
+  <nav class="footer-nav">
+    <a href="about.html" style="opacity:1;color:var(--gold)">About</a>
+    <a href="expertise.html">Expertise</a>
+    <a href="work.html">Work</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+  function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+  const io = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }); }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
